@@ -4,6 +4,7 @@ import Card from "./Card";
 export default function Grid({ cards, onCardOpen }) {
   const [openedItems, setOpenedItems] = useState([]);
   const finishedItems = ["5"];
+
   const handleCardClick = (id) => {
     if (openedItems.includes(id)) {
       return;
@@ -12,6 +13,9 @@ export default function Grid({ cards, onCardOpen }) {
     setOpenedItems((items) => [...items, id]);
   };
 
+  const handleReset = () => {
+    setOpenedItems([]);
+  };
 
   const items = cards.map((item) => (
     <Card
@@ -23,5 +27,12 @@ export default function Grid({ cards, onCardOpen }) {
     />
   ));
 
-  return <ul className="cards">{items}</ul>;
+  return (
+    <>
+      <button className="reset-button" type="button" onClick={handleReset}>
+        Закрити всі
+      </button>
+      <ul className="cards">{items}</ul>
+    </>
+  );
 }
