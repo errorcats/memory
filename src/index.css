@@ -35,11 +35,11 @@ body {
 }
 
 .game-wrapper {
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .game {
@@ -82,9 +82,9 @@ body {
 }
 
 .card:hover {
-  transform: translateY(-4px) scale(1.03); 
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
-  border-color: var(--text);
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+    border-color: var(--text);
 }
 
 /* 4. ФУНКЦІОНАЛЬНА ЧАСТИНА — плавна поява картинки */
@@ -116,17 +116,19 @@ body {
     cursor: default;
 }
 .card-shield {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: grid;
-  place-items: center;
-  content: '🛡️';
-  font-size: 32px;
-  background: var(--bg);
-  transform: scale(0.8);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    content: "🛡️";
+    font-size: 32px;
+    background: var(--bg);
+    transform: scale(0.8);
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
 }
 
 .stats {
@@ -141,6 +143,22 @@ body {
 .stats b {
     color: var(--text);
 }
+
+.reset-button {
+    margin: 0 0 14px;
+    padding: 8px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.reset-button:hover {
+    border-color: var(--text);
+}
+
 @media (max-width: 360px) {
     .game {
         padding: 14px 0 40px;
@@ -151,12 +169,11 @@ body {
         text-align: center;
     }
 }
-@media (prefers-reduced-motion: reduce){
-    .card-shield .card-face .card::before .card{
+@media (prefers-reduced-motion: reduce) {
+    .card-shield .card-face .card::before .card {
         transition: none;
     }
-    .card:hover{
-        transform: none
+    .card:hover {
+        transform: none;
     }
-
 }
