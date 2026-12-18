@@ -11,9 +11,9 @@ export default function App() {
     if (openedItems.includes(id)) {
       return;
     }
+    setFlipsCount((count) => count + 1);
+    setOpenedItems((items) => [...items, id]);
   };
-  setFlipsCount((count) => count + 1);
-  setOpenedItems((items) => [...items, id]);
 
   return (
     <section className="game">
@@ -25,7 +25,7 @@ export default function App() {
         cards={cards}
         openedItems={openedItems}
         finishedItems={finishedItems}
-        onCardOpen={handleCardOpen}
+        onCardClick={handleCardClick}
       />
     </section>
   );
