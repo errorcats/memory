@@ -1,7 +1,7 @@
 export default function Card({ item, isOpened, isFinished, onCardClick }) {
   const { id, url } = item;
 
-  const className = `card ${isOpened ? 'opened' : ''} ${isFinished ? 'finished' : ''}`;
+  const className = `card ${isOpened ? "opened" : ""} ${isFinished ? "finished" : ""}`;
 
   const handleClick = () => {
     if (isFinished) {
