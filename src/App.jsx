@@ -4,22 +4,43 @@ import { cards } from "./data/data";
 
 export default function App() {
   const [openedItems, setOpenedItems] = useState([]);
-  const [flipsCount, setFlipsCount] = useState(0);
-  const finishedItems = ["5"];
+  const [finishedItems, setFinishedItems] = useState([]);
+  const [movesCount, setMovesCount] = useState(0);
+
+  const checkPair = (firstId, secondId) => {
+    const first = cards.find((item) => item.id === firstId);
+    const second = cards.find((item) => item.id === secondId);
+    if (first.url === second.url) {
+      // Список завершених картків
+      setFinishedItems((items) => [...items, firstId, secondId]);
+      setOpenedItems([]);
+    }
+  };
 
   const handleCardClick = (id) => {
     if (openedItems.includes(id)) {
       return;
     }
-    setFlipsCount((count) => count + 1);
-    setOpenedItems((items) => [...items, id]);
+    // перевірка кликів
+    switch (openedItems.length) {
+      case 0:
+        setOpenedItems([id]);
+        break;
+      case 1:
+        setOpenedItems((items) => [...items, id]);
+        setMovesCount((count) => count + 1);
+        checkPair(openedItems[0], id);
+        break;
+      default:
+        setOpenedItems([]);
+    }
   };
 
   return (
     <section className="game">
       <h1 className="game-title">Memory</h1>
       <p className="stats">
-        Відкрито карток: <b>{flipsCount}</b>
+        Ходів: <b>{movesCount}</b>
       </p>
       <Grid
         cards={cards}
