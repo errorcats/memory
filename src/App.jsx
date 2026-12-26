@@ -1,6 +1,8 @@
 import { useState } from "react";
 import Grid from "./components/Grid";
 import { cards } from "./data/data";
+// плавне закрития карток
+import { TIMEOUT } from "./settings.js";
 
 export default function App() {
   const [openedItems, setOpenedItems] = useState([]);
@@ -30,6 +32,9 @@ export default function App() {
         setOpenedItems((items) => [...items, id]);
         setMovesCount((count) => count + 1);
         checkPair(openedItems[0], id);
+        setTimeout(() => {
+          setOpenedItems([]);
+        }, TIMEOUT);
         break;
       default:
         setOpenedItems([]);
