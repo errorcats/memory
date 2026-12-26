@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Grid from "./components/Grid";
 import { cards } from "./data/data";
 // плавне закрития карток
@@ -8,6 +8,16 @@ export default function App() {
   const [openedItems, setOpenedItems] = useState([]);
   const [finishedItems, setFinishedItems] = useState([]);
   const [movesCount, setMovesCount] = useState(0);
+
+  useEffect(() => {
+    if (openedItems.length < 2) {
+      return;
+    }
+    const timerId = setTimeout(() => {
+      setOpenedItems([]);
+    }, TIMEOUT);
+    return () => clearTimeout(timerId);
+  }, [openedItems]);
 
   const checkPair = (firstId, secondId) => {
     const first = cards.find((item) => item.id === firstId);
@@ -32,9 +42,6 @@ export default function App() {
         setOpenedItems((items) => [...items, id]);
         setMovesCount((count) => count + 1);
         checkPair(openedItems[0], id);
-        setTimeout(() => {
-          setOpenedItems([]);
-        }, TIMEOUT);
         break;
       default:
         setOpenedItems([]);
